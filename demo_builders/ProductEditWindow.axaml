@@ -1,0 +1,64 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Добавление/едактирование товара"
+        Width="650"
+        SizeToContent="Height"
+        Icon="Assets/icon.ico"
+        x:Class="demo_builders.ProductEditWindow"
+        x:CompileBindings="False">
+        
+    <ScrollViewer>
+        <StackPanel Margin="15" Spacing="12">
+            <TextBlock Text="Фото товара"/>
+            <StackPanel Orientation="Horizontal" Spacing="15">
+                <Image Name="ProductImage" Width="150" Height="150" Stretch="Uniform"/>
+                <Button Content="Загрузить фото" Click="LoadImage_Click" VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="20">
+                <StackPanel Orientation="Vertical" Spacing="8" Width="280">
+                    <TextBlock Text="ID товара"/>
+                    <TextBox Name="IdTextBox" IsReadOnly="True"/>
+
+                    <TextBlock Text="Артикул"/>
+                    <TextBox Name="ArticleTextBox"/>
+
+                    <TextBlock Text="Наименование"/>
+                    <TextBox Name="NameTextBox"/>
+
+                    <TextBlock Text="Категория"/>
+                    <ComboBox Name="CategoryCombo" DisplayMemberBinding="{Binding CategoryName}"/>
+
+                    <TextBlock Text="Производитель"/>
+                    <ComboBox Name="ManufacturerCombo" DisplayMemberBinding="{Binding ManufacturerName}"/>
+
+                    <TextBlock Text="Поставщик"/>
+                    <ComboBox Name="SupplierCombo" DisplayMemberBinding="{Binding SupplierName}"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Vertical" Spacing="8" Width="280">
+                    <TextBlock Text="Единица измерения"/>
+                    <TextBox Name="UnitTextBox"/>
+
+                    <TextBlock Text="Количество на складе"/>
+                    <TextBox Name="CountTextBox"/>
+
+                    <TextBlock Text="Цена"/>
+                    <TextBox Name="CostTextBox"/>
+
+                    <TextBlock Text="Скидка (%)"/>
+                    <TextBox Name="DiscountTextBox"/>
+                </StackPanel>
+            </StackPanel>
+
+            <TextBlock Text="Описание товара"/>
+            <TextBox Name="DescriptionTextBox" Height="80" TextWrapping="Wrap" AcceptsReturn="True"/>
+
+            <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center" Margin="0,10">
+                <Button Content="Сохранить" Click="Save_Click" Width="100"/>
+                <Button Content="Удалить" Click="Delete_Click" Width="100"/>
+                <Button Content="Отмена" Click="Cancel_Click" Width="100"/>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

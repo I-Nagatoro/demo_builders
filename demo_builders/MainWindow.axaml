@@ -1,0 +1,28 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        Width="800" Height="450"
+        x:Class="demo_builders.MainWindow"
+        x:CompileBindings="False"
+        Icon="Assets/icon.ico"
+        Title="Окно авторизации">
+    <StackPanel Orientation="Vertical" HorizontalAlignment="Center"
+                VerticalAlignment="Center" Spacing="5">
+        <Image Source="Assets/icon.png" Width="100"
+               Height="100"/>
+		<TextBlock Text="Добро пожаловать!" FontSize="25"
+                   FontWeight="Bold"/>
+        <TextBlock Text="Логин" Width="200"/>
+        <TextBox Watermark="example@ex.com" Width="200"
+                 Text="{Binding Login}"/>
+        <TextBlock Text="Пароль" Width="200"/>
+        <TextBox Watermark="*******" Width="200"
+                 Text="{Binding Password}"/>
+        <Button Content="Войти" HorizontalAlignment="Center"
+                Click="Enter_Click"/>
+        <Button Content="Войти как гость" HorizontalAlignment="Center"
+                Click="Guest_Click"/>
+    </StackPanel>
+</Window>

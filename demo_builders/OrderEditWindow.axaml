@@ -1,0 +1,45 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        Width="800"
+        SizeToContent="Height"
+        x:Class="demo_builders.OrderEditWindow"
+        x:CompileBindings="False"
+        Icon="Assets/icon.ico"
+        Title="Редактирование заказа">
+    <ScrollViewer>
+        <StackPanel Margin="15" Spacing="12">
+            <StackPanel Orientation="Horizontal" Spacing="20">
+                <StackPanel Orientation="Vertical" Spacing="8" Width="260">
+                    <TextBlock Text="Артикул (код заказа)" FontWeight="Bold"/>
+                    <TextBox Name="CodeTextBox"/>
+
+                    <TextBlock Text="Статус заказа" FontWeight="Bold"/>
+                    <ComboBox Name="StatusCombo" DisplayMemberBinding="{Binding StatusName}"/>
+
+                    <TextBlock Text="Адрес пункта выдачи" FontWeight="Bold"/>
+                    <ComboBox Name="PvzCombo" DisplayMemberBinding="{Binding PvzAddress}"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Vertical" Spacing="8" Width="260">
+                    <TextBlock Text="Дата заказа" FontWeight="Bold"/>
+                    <CalendarDatePicker Name="DateOrderPicker" SelectedDateFormat="Short"/>
+
+                    <TextBlock Text="Дата доставки" FontWeight="Bold"/>
+                    <CalendarDatePicker Name="DateDeliveryPicker" SelectedDateFormat="Short"/>
+
+                    <TextBlock Text="Пользователь" FontWeight="Bold"/>
+                    <ComboBox Name="UserCombo" DisplayMemberBinding="{Binding Fio}"/>
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center" Margin="0,15">
+                <Button Content="Сохранить" Click="Save_Click" Width="100"/>
+                <Button Content="Удалить" Click="Delete_Click" Width="100"/>
+                <Button Content="Отмена" Click="Cancel_Click" Width="100"/>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Window>
